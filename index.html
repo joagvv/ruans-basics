@@ -427,7 +427,7 @@
         fetch("https://formsubmit.co/ajax/ruansbasics@gmail.com", { method: "POST", headers: { Accept: "application/json" }, body: dados })
           .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status); }); })
           .then(function () { form.reset(); estado.className = "estado ok"; estado.textContent = t.fb_ok; })
-          .catch(function () { estado.className = "estado erro"; estado.textContent = t.fb_err; })
+          .catch(function (e) { estado.className = "estado erro"; estado.textContent = t.fb_err + (e && e.message ? " (" + e.message + ")" : ""); })
           .then(function () { botao.disabled = false; });
       });
     })();
