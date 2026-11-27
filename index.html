@@ -329,7 +329,7 @@
         based: "Based on Baldi's Basics Classic, made for the 2018 Meta Game Jam.",
         legal: "Ruan's Basics is a free, non-profit fan mod. It is not official and not affiliated with Basically Games. Baldi's Basics and its characters belong to their creators.",
         fb_title: "Feedback", fb_msg: "Found a bug, have an idea, or just want to say something?", fb_name: "Name (optional)", fb_email: "Email, if you want a reply (optional)", fb_send: "Send",
-        fb_sending: "Sending…", fb_ok: "Thanks, we got your message.", fb_err: "It did not send. Try again, or email us.", contact: "Contact:",
+        fb_sending: "Sending…", fb_ok: "Sent!", fb_err: "Try again later.", contact: "Contact:",
         lang_label: "Language",
         updated: "Alpha version · updated Nov 15, 2026", top: "Back to top",
         description: "A Baldi's Basics mod where our class became the characters. Play in your browser or download for Windows, Mac, Linux and Android."
@@ -349,7 +349,7 @@
         based: "Baseado em Baldi's Basics Classic, feito para a Meta Game Jam de 2018.",
         legal: "Ruan's Basics é um mod de fãs, gratuito e sem fins lucrativos. Não é oficial e não tem ligação com a Basically Games. Baldi's Basics e seus personagens pertencem aos seus criadores.",
         fb_title: "Feedback", fb_msg: "Achou um bug, teve uma ideia ou só quer falar alguma coisa?", fb_name: "Nome (opcional)", fb_email: "Email, se quiser resposta (opcional)", fb_send: "Enviar",
-        fb_sending: "Enviando…", fb_ok: "Valeu, a mensagem chegou.", fb_err: "Não foi. Tente de novo ou mande um email.", contact: "Contato:",
+        fb_sending: "Enviando…", fb_ok: "Enviado!", fb_err: "Tente novamente mais tarde.", contact: "Contato:",
         lang_label: "Idioma",
         updated: "Versão alpha · atualizado em 15/11/2026", top: "Voltar ao topo",
         description: "Um mod de Baldi's Basics em que a nossa turma virou os personagens. Jogue no navegador ou baixe para Windows, Mac, Linux e Android."
@@ -369,7 +369,7 @@
         based: "Basado en Baldi's Basics Classic, hecho para la Meta Game Jam de 2018.",
         legal: "Ruan's Basics es un mod de fans, gratuito y sin fines de lucro. No es oficial ni tiene relación con Basically Games. Baldi's Basics y sus personajes pertenecen a sus creadores.",
         fb_title: "Comentarios", fb_msg: "¿Encontraste un error, tienes una idea o solo quieres decir algo?", fb_name: "Nombre (opcional)", fb_email: "Email, si quieres respuesta (opcional)", fb_send: "Enviar",
-        fb_sending: "Enviando…", fb_ok: "Gracias, recibimos tu mensaje.", fb_err: "No se envió. Inténtalo de nuevo o escríbenos.", contact: "Contacto:",
+        fb_sending: "Enviando…", fb_ok: "¡Enviado!", fb_err: "Inténtalo de nuevo más tarde.", contact: "Contacto:",
         lang_label: "Idioma",
         updated: "Versión alpha · actualizado el 15/11/2026", top: "Volver arriba",
         description: "Un mod de Baldi's Basics donde nuestra clase se convirtió en los personajes. Juega en el navegador o descárgalo para Windows, Mac, Linux y Android."
@@ -427,7 +427,7 @@
         fetch("https://formsubmit.co/ajax/ruansbasics@gmail.com", { method: "POST", headers: { Accept: "application/json" }, body: dados })
           .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status); }); })
           .then(function () { form.reset(); estado.className = "estado ok"; estado.textContent = t.fb_ok; })
-          .catch(function (e) { estado.className = "estado erro"; estado.textContent = t.fb_err + (e && e.message ? " (" + e.message + ")" : ""); })
+          .catch(function () { estado.className = "estado erro"; estado.textContent = t.fb_err; })
           .then(function () { botao.disabled = false; });
       });
     })();
